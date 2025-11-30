@@ -1,0 +1,354 @@
+{
+  "info": {
+    "name": "Algo Trading System - Upstox",
+    "description": "Complete API collection for algorithmic trading system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & Auth",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login to Upstox",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "OAuth Callback (Auto)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/callback?code=YOUR_AUTH_CODE",
+              "host": ["{{base_url}}"],
+              "path": ["callback"],
+              "query": [
+                {
+                  "key": "code",
+                  "value": "YOUR_AUTH_CODE",
+                  "description": "Authorization code from Upstox"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Configuration",
+      "item": [
+        {
+          "name": "Configure NIFTY50 - BUY Strategy",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instrument\": \"NIFTY50\",\n  \"start_time\": \"09:30:00\",\n  \"end_time\": \"15:15:00\",\n  \"lot_size\": 50,\n  \"timeframe\": \"5m\",\n  \"trade_direction\": \"BUY\",\n  \"enabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/config/instrument",
+              "host": ["{{base_url}}"],
+              "path": ["config", "instrument"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Configure BANKNIFTY - SELL Strategy",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instrument\": \"BANKNIFTY\",\n  \"start_time\": \"09:30:00\",\n  \"end_time\": \"15:15:00\",\n  \"lot_size\": 30,\n  \"timeframe\": \"2m\",\n  \"trade_direction\": \"SELL\",\n  \"enabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/config/instrument",
+              "host": ["{{base_url}}"],
+              "path": ["config", "instrument"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Configure SENSEX - BOTH Strategies",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instrument\": \"SENSEX\",\n  \"start_time\": \"09:30:00\",\n  \"end_time\": \"15:15:00\",\n  \"lot_size\": 75,\n  \"timeframe\": \"1m\",\n  \"trade_direction\": \"BOTH\",\n  \"enabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/config/instrument",
+              "host": ["{{base_url}}"],
+              "path": ["config", "instrument"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Configure NATURALGAS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instrument\": \"NATURALGAS\",\n  \"start_time\": \"09:30:00\",\n  \"end_time\": \"23:00:00\",\n  \"lot_size\": 100,\n  \"timeframe\": \"5m\",\n  \"trade_direction\": \"BOTH\",\n  \"enabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/config/instrument",
+              "host": ["{{base_url}}"],
+              "path": ["config", "instrument"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bulk Configuration - All Instruments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instruments\": {\n    \"NIFTY50\": {\n      \"instrument\": \"NIFTY50\",\n      \"start_time\": \"09:30:00\",\n      \"end_time\": \"15:15:00\",\n      \"lot_size\": 50,\n      \"timeframe\": \"5m\",\n      \"trade_direction\": \"BUY\",\n      \"enabled\": true\n    },\n    \"BANKNIFTY\": {\n      \"instrument\": \"BANKNIFTY\",\n      \"start_time\": \"09:30:00\",\n      \"end_time\": \"15:15:00\",\n      \"lot_size\": 30,\n      \"timeframe\": \"2m\",\n      \"trade_direction\": \"SELL\",\n      \"enabled\": true\n    },\n    \"SENSEX\": {\n      \"instrument\": \"SENSEX\",\n      \"start_time\": \"09:30:00\",\n      \"end_time\": \"15:15:00\",\n      \"lot_size\": 25,\n      \"timeframe\": \"1m\",\n      \"trade_direction\": \"BOTH\",\n      \"enabled\": true\n    },\n    \"NATURALGAS\": {\n      \"instrument\": \"NATURALGAS\",\n      \"start_time\": \"09:30:00\",\n      \"end_time\": \"23:00:00\",\n      \"lot_size\": 100,\n      \"timeframe\": \"5m\",\n      \"trade_direction\": \"BOTH\",\n      \"enabled\": true\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/config/bulk",
+              "host": ["{{base_url}}"],
+              "path": ["config", "bulk"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get NIFTY50 Configuration",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/config/NIFTY50",
+              "host": ["{{base_url}}"],
+              "path": ["config", "NIFTY50"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get BANKNIFTY Configuration",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/config/BANKNIFTY",
+              "host": ["{{base_url}}"],
+              "path": ["config", "BANKNIFTY"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Trading Control",
+      "item": [
+        {
+          "name": "Start Trading",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/trading/start",
+              "host": ["{{base_url}}"],
+              "path": ["trading", "start"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Stop Trading",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/trading/stop",
+              "host": ["{{base_url}}"],
+              "path": ["trading", "stop"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Trading Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/trading/status",
+              "host": ["{{base_url}}"],
+              "path": ["trading", "status"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Positions & Orders",
+      "item": [
+        {
+          "name": "Get All Positions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/positions",
+              "host": ["{{base_url}}"],
+              "path": ["positions"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Exit All Positions",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/positions/exit-all",
+              "host": ["{{base_url}}"],
+              "path": ["positions", "exit-all"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Testing Examples",
+      "item": [
+        {
+          "name": "Test - Small Lot Size",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instrument\": \"NIFTY50\",\n  \"start_time\": \"09:30:00\",\n  \"end_time\": \"15:15:00\",\n  \"lot_size\": 1,\n  \"timeframe\": \"1m\",\n  \"trade_direction\": \"BUY\",\n  \"enabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/config/instrument",
+              "host": ["{{base_url}}"],
+              "path": ["config", "instrument"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test - Large Lot (Iceberg)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instrument\": \"BANKNIFTY\",\n  \"start_time\": \"09:30:00\",\n  \"end_time\": \"15:15:00\",\n  \"lot_size\": 150,\n  \"timeframe\": \"5m\",\n  \"trade_direction\": \"SELL\",\n  \"enabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/config/instrument",
+              "host": ["{{base_url}}"],
+              "path": ["config", "instrument"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Test - Sub-minute Timeframe",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instrument\": \"SENSEX\",\n  \"start_time\": \"09:30:00\",\n  \"end_time\": \"15:15:00\",\n  \"lot_size\": 10,\n  \"timeframe\": \"15s\",\n  \"trade_direction\": \"BOTH\",\n  \"enabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/config/instrument",
+              "host": ["{{base_url}}"],
+              "path": ["config", "instrument"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
